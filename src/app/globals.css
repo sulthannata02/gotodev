@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-midnight: #050a32;
+  --bg-abyss: #070d3e;
+  --surface-indigo: #181e72;
+  --surface-panel: #131861;
+  --surface-elevated: #202784;
+  --accent-coral: #ec482c;
+  --accent-coral-hover: #f7593d;
+  --accent-amber: #ff9f3f;
+  --ink-primary: #ffffff;
+  --ink-secondary: #b8c0eb;
+  --ink-muted: #8a94cc;
+  --border-indigo: rgba(196, 206, 255, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-midnight);
+    color: var(--ink-primary);
+    color-scheme: dark;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg-midnight);
+    color: var(--ink-primary);
+    font-family: "Onest", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--accent-coral);
+    color: #ffffff;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent-amber);
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040826;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232b86;
+  border-radius: 9999px;
+  border: 2px solid #040826;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec482c;
+}
+
+.font-display {
+  font-family: "Red Hat Display", system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleReveal {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: subtleReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
