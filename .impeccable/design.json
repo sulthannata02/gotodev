@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T11:33:30+07:00",
+  "generatedAt": "2026-12-11T10:00:00+07:00",
   "title": "Design System: GotoDev",
   "extensions": {
     "colorMeta": {
@@ -8,25 +8,31 @@
         "role": "neutral",
         "displayName": "Midnight Canvas",
         "canonical": "#050a32",
-        "tonalRamp": ["#030620", "#050a32", "#070d3e", "#0e1352", "#181e72", "#262f9e", "#5b67c7", "#b8c0eb"]
+        "tonalRamp": ["#040826", "#050a32", "#060b36", "#070d3e", "#0e1352", "#111659", "#141a64", "#161d6e", "#181e72", "#1b227a", "#232b8f", "#262f9e"]
       },
       "coral-accent": {
         "role": "primary",
         "displayName": "Coral Signal",
         "canonical": "#ec482c",
-        "tonalRamp": ["#4a1208", "#7d1f10", "#b8311b", "#ec482c", "#f7593d", "#ff7e66", "#ffb0a1", "#ffe2dc"]
+        "tonalRamp": ["#4a1208", "#7d1f10", "#b8311b", "#ec482c", "#f7593d", "#ff7e67", "#ff9a85", "#ffd0c7"]
       },
       "amber-beacon": {
         "role": "secondary",
         "displayName": "Amber Beacon",
         "canonical": "#ff9f3f",
-        "tonalRamp": ["#4d2b05", "#80490b", "#b86b18", "#ff9f3f", "#ffb266", "#ffc88f", "#ffe0bd", "#fff3e6"]
+        "tonalRamp": ["#4d2b05", "#80490b", "#b86b18", "#ff9f3f", "#ffc77d", "#ffcf8b", "#ffe2b8", "#fff3e6"]
       },
-      "royal-indigo-card": {
+      "ink-indigo": {
         "role": "neutral",
-        "displayName": "Royal Indigo Card",
-        "canonical": "#181e72",
-        "tonalRamp": ["#0a0e3a", "#121759", "#181e72", "#22298b", "#353ea8", "#5862c4", "#9aa3e0", "#e2e6fc"]
+        "displayName": "Indigo Ink Ramp",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#7e89c9", "#8a94cc", "#b8c0eb", "#d6dcfa", "#dce2ff", "#e4e9ff", "#e6ebff", "#ffffff"]
+      },
+      "syntax-palette": {
+        "role": "semantic",
+        "displayName": "PHP Syntax Highlights",
+        "canonical": "#6ee7b7",
+        "tonalRamp": ["#6ee7b7", "#7dd3fc", "#c4b5fd", "#ffc77d", "#ff7e67"]
       }
     },
     "typographyMeta": {
@@ -39,14 +45,14 @@
     },
     "shadows": [
       {
-        "name": "active-card-lift",
-        "value": "0 26px 60px rgba(2, 5, 28, 0.75)",
-        "purpose": "Selected phase card depth above midnight canvas."
+        "name": "luminous-card-lift",
+        "value": "0 24px 56px rgba(2, 5, 28, 0.65), inset 0 1px 0 rgba(214, 224, 255, 0.18)",
+        "purpose": "Selected phase cards and mastery summary highlights above midnight canvas."
       },
       {
         "name": "overlapping-window",
         "value": "0 28px 68px rgba(2, 4, 24, 0.82)",
-        "purpose": "Asymmetric interactive preview window floating over royal indigo panel."
+        "purpose": "Asymmetric interactive IDE preview window floating over royal indigo panel."
       }
     ],
     "motion": [
@@ -54,6 +60,11 @@
         "name": "ease-out-reveal",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
         "purpose": "Hero entrance reveal and interactive transitions."
+      },
+      {
+        "name": "scroll-parallax-raf",
+        "value": "translate3d driven by --hero-p / --sec-p / --enter-p via requestAnimationFrame",
+        "purpose": "GPU-composited multi-plane depth scrolling across hero mountain, floating live card, phase cards, and asymmetric showcase, toned under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -68,49 +79,49 @@
       "name": "Coral Primary CTA",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary action button for phase entry, sandbox execution, and lesson completion.",
+      "description": "Rounded pill CTA for phase entry, sandbox execution, and lesson completion.",
       "html": "<button class=\"ds-btn-primary\">Buka Fase &#8594;</button>",
-      "css": ".ds-btn-primary { background: #ec482c; color: #ffffff; padding: 10px 24px; font-family: 'Onest', sans-serif; font-size: 0.875rem; font-weight: 600; border: none; border-radius: 0; cursor: pointer; transition: background-color 0.2s ease; } .ds-btn-primary:hover { background: #f7593d; } .ds-btn-primary:focus-visible { outline: 2px solid #ff9f3f; outline-offset: 2px; }"
+      "css": ".ds-btn-primary { background: #ec482c; color: #ffffff; padding: 10px 24px; font-family: 'Onest', sans-serif; font-size: 0.875rem; font-weight: 600; border: none; border-radius: 9999px; box-shadow: 0 10px 24px rgba(236,72,44,0.3); cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; } .ds-btn-primary:hover { transform: translateY(-2px); background: #f7593d; } .ds-btn-primary:focus-visible { outline: 2px solid #ff9f3f; outline-offset: 2px; }"
     },
     {
       "name": "Hero Light CTA",
       "kind": "button",
       "refersTo": "button-hero",
-      "description": "Crisp white rectangular hero CTA matching the atmospheric twilight reference.",
+      "description": "White pill hero CTA matching the atmospheric twilight reference.",
       "html": "<a href=\"#\" class=\"ds-btn-hero\">Mulai dari Nol <span style=\"color:#ec482c\">&#8594;</span></a>",
-      "css": ".ds-btn-hero { display: inline-flex; align-items: center; gap: 12px; background: #ffffff; color: #050a32; padding: 14px 28px; font-family: 'Onest', sans-serif; font-size: 0.875rem; font-weight: 700; text-decoration: none; border-radius: 0; box-shadow: 0 14px 34px rgba(3,5,28,0.45); transition: transform 0.2s ease, background-color 0.2s ease; } .ds-btn-hero:hover { transform: translateY(-2px); background: #f5f7ff; } .ds-btn-hero:focus-visible { outline: 2px solid #ff9f3f; outline-offset: 2px; }"
+      "css": ".ds-btn-hero { display: inline-flex; align-items: center; gap: 12px; background: #ffffff; color: #050a32; padding: 14px 28px; font-family: 'Onest', sans-serif; font-size: 0.875rem; font-weight: 700; text-decoration: none; border-radius: 9999px; box-shadow: 0 16px 38px rgba(3,5,28,0.45); transition: transform 0.2s ease, background-color 0.2s ease; } .ds-btn-hero:hover { transform: translateY(-2px); background: #f5f7ff; } .ds-btn-hero:focus-visible { outline: 2px solid #ff9f3f; outline-offset: 2px; }"
     },
     {
       "name": "Outline Progress Action",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Top-right navbar progress trigger replacing traditional login button.",
+      "description": "Top-right navbar progress pill replacing traditional login button.",
       "html": "<a href=\"#\" class=\"ds-btn-outline\">Progres 4/26</a>",
-      "css": ".ds-btn-outline { display: inline-block; background: transparent; color: #ffffff; padding: 8px 20px; border: 1px solid rgba(196,206,255,0.28); border-radius: 0; font-family: 'Onest', sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; font-variant-numeric: tabular-nums; transition: border-color 0.2s ease, background-color 0.2s ease; } .ds-btn-outline:hover { border-color: #ec482c; background: rgba(236,72,44,0.1); }"
+      "css": ".ds-btn-outline { display: inline-block; background: rgba(14,19,82,0.75); color: #ffffff; padding: 8px 20px; border: 1px solid rgba(196,206,255,0.24); border-radius: 9999px; font-family: 'Onest', sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; font-variant-numeric: tabular-nums; transition: border-color 0.2s ease, background-color 0.2s ease; } .ds-btn-outline:hover { border-color: #ec482c; background: rgba(236,72,44,0.12); }"
     },
     {
-      "name": "Active Phase Card",
+      "name": "Luminous Phase Card",
       "kind": "card",
       "refersTo": "card-phase",
-      "description": "Sequential phase card with tabular numeral, masked twilight artwork, and coral bottom accent bar.",
+      "description": "Sequential rounded-2xl phase card with tabular numeral, masked twilight artwork over amber aura, and coral-amber bottom bar.",
       "html": "<div class=\"ds-card-phase\"><div class=\"ds-card-top\"><span>01</span><span>5 Bab</span></div><h3 class=\"ds-card-title\">Fondasi PHP</h3><p class=\"ds-card-copy\">Pahami cara kerja server, variabel, tipe data, dan logika PHP dari nol.</p></div>",
-      "css": ".ds-card-phase { background: #181e72; color: #ffffff; padding: 20px 24px 28px; border: 1px solid rgba(255,159,63,0.35); border-bottom: 4px solid #ec482c; box-shadow: 0 26px 60px rgba(2,5,28,0.75); border-radius: 0; font-family: 'Onest', sans-serif; } .ds-card-top { display: flex; justify-content: space-between; font-size: 0.85rem; color: #b8c0eb; font-variant-numeric: tabular-nums; margin-bottom: 16px; } .ds-card-title { font-family: 'Red Hat Display', sans-serif; font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; text-align: center; } .ds-card-copy { font-size: 0.875rem; line-height: 1.6; color: #b8c0eb; text-align: center; margin: 0; }"
+      "css": ".ds-card-phase { background: linear-gradient(170deg, #232b8f 0%, #181e72 52%, #111659 100%); color: #ffffff; padding: 20px 24px 28px; border: 1px solid rgba(255,159,63,0.4); box-shadow: 0 24px 56px rgba(2,5,28,0.65), inset 0 1px 0 rgba(214,224,255,0.18); border-radius: 16px; font-family: 'Onest', sans-serif; } .ds-card-top { display: flex; justify-content: space-between; font-size: 0.85rem; color: #b8c0eb; font-variant-numeric: tabular-nums; margin-bottom: 16px; } .ds-card-title { font-family: 'Red Hat Display', sans-serif; font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; text-align: center; } .ds-card-copy { font-size: 0.875rem; line-height: 1.6; color: #b8c0eb; text-align: center; margin: 0; }"
     },
     {
       "name": "Sandbox Code Input",
       "kind": "input",
-      "description": "Monospace editor input with midnight ground and amber caret.",
+      "description": "Monospace editor input with midnight ground, rounded-xl corners, and amber caret.",
       "html": "<input class=\"ds-input\" type=\"text\" value=\"$nama = 'Budi';\" />",
-      "css": ".ds-input { width: 100%; background: #040826; color: #eef1ff; border: 1px solid rgba(196,206,255,0.22); border-radius: 0; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; caret-color: #ff9f3f; } .ds-input:focus-visible { outline: 2px solid #ff9f3f; outline-offset: 2px; }"
+      "css": ".ds-input { width: 100%; background: #040826; color: #e6ebff; border: 1px solid rgba(196,206,255,0.22); border-radius: 12px; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; caret-color: #ff9f3f; } .ds-input:focus-visible { outline: 2px solid #ff9f3f; outline-offset: 2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Twilight Expedition",
-    "overview": "GotoDev treats learning PHP through Laravel as a calm, deliberate twilight expedition across five sequential mountain camps rather than a generic light-mode course catalog. Deep midnight indigo surfaces anchor reading focus and syntax legibility, while sunset amber and vivid coral-orange highlight action triggers, active progress, and mental-model breakthroughs.",
+    "northStar": "The Luminous Twilight Studio",
+    "overview": "GotoDev treats learning PHP through Laravel as an atmospheric twilight expedition paired with modern glassmorphic interactive code workspaces. Deep midnight indigo surfaces anchor reading focus and syntax legibility, while luminous gradient cards, frosted glass panels, sunset amber, and coral-orange pill triggers bring tactile clarity to every step from PHP zero to Laravel CRUD.",
     "keyCharacteristics": [
-      "Deep midnight indigo canvas (#050a32) paired seamlessly with royal indigo cards (#181e72) so bespoke twilight illustrations melt directly into card surfaces.",
-      "Crisp 0px architectural edges across buttons, phase cards, code sandboxes, and showcase panels—with full pills reserved solely for slide pagination dots and status dots.",
-      "Indigo-tinted secondary typography (#b8c0eb, #8a94cc) preserving natural chromatic harmony without neutral gray wash."
+      "Midnight indigo canvas (#050a32) layered with translucent twilight glass (.surface-glass-panel) and luminous indigo cards (.surface-card-luminous, top specular highlight).",
+      "Modern rounded architectural hierarchy: 16px (rounded-2xl) cards and IDE windows, 12px (rounded-xl) inner blocks and code wells, and full pills (rounded-full) on primary/secondary buttons, nav capsules, and status badges.",
+      "Indigo-tinted secondary typography (#b8c0eb, #8a94cc, #dce2ff) preserving chromatic harmony alongside semantic PHP/Laravel syntax token highlights (#ff7e67, #ffc77d, #7dd3fc, #6ee7b7, #c4b5fd)."
     ],
     "rules": [
       {
@@ -120,7 +131,7 @@
       },
       {
         "name": "The Single-Accent Sparing Rule",
-        "body": "Coral (#ec482c) marks primary triggers and active selections only; headings remain pure solid white (#ffffff) without gradient text.",
+        "body": "Coral (#ec482c) marks primary triggers and active selections only; display headings remain crisp solid white (#ffffff) without gradient text fills.",
         "section": "colors"
       },
       {
@@ -135,14 +146,14 @@
       }
     ],
     "dos": [
-      "Do preserve the 0px rectangular corner grammar across all cards, buttons, and panels.",
-      "Do keep lesson reading columns constrained to 68ch with #d6dcfa ink for effortless readability.",
-      "Do mask illustrations seamlessly into #181e72 cards so no square image edge shows.",
+      "Do pair rounded-2xl outer containers with rounded-xl inner wells and rounded-full buttons/badges for consistent spatial hierarchy.",
+      "Do apply PhpSyntaxCode highlighting across code blocks, IDE windows, and Laravel bridge cards so beginners visually distinguish PHP tags, variables, strings, and keywords at a glance.",
+      "Do keep lesson reading columns constrained to 68ch with #d6dcfa ink and mask phase illustrations smoothly over warm twilight glows.",
       "Do keep horizontal section tags (• 5 Fase Kurikulum) beside thin horizontal rules rather than above headings."
     ],
     "donts": [
       "Don't place kickers or eyebrows above headings.",
-      "Don't use gradient text, emoji UI icons, or border-left / border-right stripes thicker than 1px.",
+      "Don't use gradient text on headings, emoji UI icons, or border-left / border-right stripes thicker than 1px.",
       "Don't use neutral grays (#666, #888) on indigo backgrounds—always use #b8c0eb or #8a94cc.",
       "Don't add login walls, mock auth modals, or external runtime font dependencies."
     ]

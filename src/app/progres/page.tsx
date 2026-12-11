@@ -75,8 +75,16 @@ export default function ProgresPage() {
   };
 
   return (
-    <div className="bg-[#050A32] py-14 lg:py-20">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <div className="relative overflow-hidden bg-[#050A32] py-14 lg:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-1/4 h-[360px] w-[620px] rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,159,63,0.3) 0%, rgba(45,60,180,0.42) 48%, transparent 72%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         {/* Top Summary Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-[rgba(196,206,255,0.16)] pb-10 lg:flex-row lg:items-end">
           <div>
@@ -94,7 +102,7 @@ export default function ProgresPage() {
             <button
               type="button"
               onClick={handleDownloadBackup}
-              className="inline-flex items-center gap-2 border border-[rgba(196,206,255,0.28)] bg-[#0E1352] px-4 py-2.5 text-xs font-semibold text-white hover:border-[#FF9F3F]"
+              className="surface-glass-panel inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-white transition-all hover:border-[#FF9F3F]"
             >
               <Download className="h-4 w-4 text-[#FF9F3F]" />
               <span>Ekspor JSON</span>
@@ -103,7 +111,7 @@ export default function ProgresPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 border border-[rgba(196,206,255,0.28)] bg-[#0E1352] px-4 py-2.5 text-xs font-semibold text-white hover:border-[#FF9F3F]"
+              className="surface-glass-panel inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold text-white transition-all hover:border-[#FF9F3F]"
             >
               <Upload className="h-4 w-4 text-[#FF9F3F]" />
               <span>Impor JSON</span>
@@ -120,25 +128,25 @@ export default function ProgresPage() {
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1.5 border border-[#EC482C]/45 px-4 py-2.5 text-xs font-semibold text-[#FF9A85] hover:bg-[#EC482C]/15"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#EC482C]/45 px-4 py-2.5 text-xs font-semibold text-[#FF9A85] transition-colors hover:bg-[#EC482C]/15"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
               </button>
             ) : (
-              <div className="flex items-center gap-2 border border-[#EC482C] bg-[#EC482C]/15 px-3 py-1.5 text-xs">
+              <div className="flex items-center gap-2 rounded-full border border-[#EC482C] bg-[#EC482C]/15 px-3.5 py-1.5 text-xs">
                 <span className="text-white">Yakin hapus semua?</span>
                 <button
                   type="button"
                   onClick={handleConfirmReset}
-                  className="bg-[#EC482C] px-2.5 py-1 font-bold text-white"
+                  className="rounded-full bg-[#EC482C] px-3 py-1 font-bold text-white"
                 >
                   Ya, Hapus
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="text-[#D6DCFA] hover:text-white"
+                  className="px-1 text-[#D6DCFA] hover:text-white"
                 >
                   Batal
                 </button>
@@ -149,7 +157,7 @@ export default function ProgresPage() {
 
         {statusMessage && (
           <div
-            className={`mt-6 border px-4 py-3 text-sm ${
+            className={`mt-6 rounded-xl border px-4 py-3 text-sm ${
               statusMessage.kind === "ok"
                 ? "border-[#FF9F3F]/50 bg-[#FF9F3F]/10 text-[#FFE2B8]"
                 : "border-[#EC482C] bg-[#EC482C]/15 text-[#FFD0C7]"
@@ -161,20 +169,20 @@ export default function ProgresPage() {
 
         {/* Metrics Row */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="border border-[rgba(196,206,255,0.16)] bg-[#181E72] p-6">
+          <div className="surface-card-luminous rounded-2xl p-6">
             <p className="text-xs font-semibold text-[#B8C0EB]">Total Penguasaan</p>
             <p className="mt-2 font-display text-4xl font-extrabold tabular-nums text-white">
               {masteryPct}%
             </p>
-            <div className="mt-4 h-2 w-full bg-[#050A32]">
+            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#050A32]">
               <div
-                className="h-2 bg-[#EC482C] transition-all duration-300"
+                className="h-2 rounded-full bg-gradient-to-r from-[#EC482C] to-[#FF9F3F] transition-all duration-300"
                 style={{ width: `${masteryPct}%` }}
               />
             </div>
           </div>
 
-          <div className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-6">
+          <div className="surface-glass-panel rounded-2xl p-6">
             <p className="text-xs font-semibold text-[#B8C0EB]">Bab Dikuasai</p>
             <p className="mt-2 font-display text-4xl font-extrabold tabular-nums text-[#FF9F3F]">
               {completedLessons.length} / {totalLessons}
@@ -182,7 +190,7 @@ export default function ProgresPage() {
             <p className="mt-3 text-xs text-[#8A94CC]">Dari PHP Nol hingga Laravel CRUD</p>
           </div>
 
-          <div className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-6">
+          <div className="surface-glass-panel rounded-2xl p-6">
             <p className="text-xs font-semibold text-[#B8C0EB]">Tantangan Kode Lulus</p>
             <p className="mt-2 font-display text-4xl font-extrabold tabular-nums text-white">
               {solvedChallenges.length} / {totalLessons}
@@ -190,7 +198,7 @@ export default function ProgresPage() {
             <p className="mt-3 text-xs text-[#8A94CC]">Terverifikasi mesin interpreter PHP</p>
           </div>
 
-          <div className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-6">
+          <div className="surface-glass-panel rounded-2xl p-6">
             <p className="text-xs font-semibold text-[#B8C0EB]">Kuis Paham Lulus</p>
             <p className="mt-2 font-display text-4xl font-extrabold tabular-nums text-white">
               {passedQuizzes.length} / {totalLessons}
@@ -201,9 +209,11 @@ export default function ProgresPage() {
 
         {/* Mastery Certificate Banner when 100% */}
         {masteryPct === 100 && (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[#FF9F3F] bg-[#181E72] p-6">
+          <div className="surface-card-luminous mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#FF9F3F]/60 p-6">
             <div className="flex items-start gap-4">
-              <Award className="h-9 w-9 shrink-0 text-[#FF9F3F]" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF9F3F]/15">
+                <Award className="h-7 w-7 text-[#FF9F3F]" />
+              </div>
               <div>
                 <h2 className="font-display text-xl font-bold text-white">
                   Selamat! Seluruh 26 Bab PHP → Laravel Telah Dikuasai
@@ -230,7 +240,7 @@ export default function ProgresPage() {
             return (
               <div
                 key={phase.id}
-                className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-6"
+                className="surface-glass-panel rounded-2xl p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -244,8 +254,11 @@ export default function ProgresPage() {
                   </span>
                 </div>
 
-                <div className="mt-3 h-1.5 w-full bg-[#050A32]">
-                  <div className="h-1.5 bg-[#EC482C]" style={{ width: `${pct}%` }} />
+                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#050A32]">
+                  <div
+                    className="h-2 rounded-full bg-gradient-to-r from-[#EC482C] to-[#FF9F3F] transition-all duration-300"
+                    style={{ width: `${pct}%` }}
+                  />
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,7 +268,7 @@ export default function ProgresPage() {
                       <Link
                         key={lesson.id}
                         href={`/belajar/${phase.slug}/${lesson.slug}`}
-                        className="flex items-center justify-between gap-3 border border-[rgba(196,206,255,0.12)] bg-[#050A32] px-4 py-3 text-xs transition-colors hover:border-[#EC482C]"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[rgba(196,206,255,0.14)] bg-[#060B36]/80 px-4 py-3 text-xs transition-all hover:border-[#EC482C]/70 hover:bg-[#141A64]/65"
                       >
                         <div className="min-w-0">
                           <p className="truncate font-semibold text-white">
@@ -288,11 +301,11 @@ export default function ProgresPage() {
             Catatan Pemahaman Saya ({lessonsWithNotes.length})
           </h2>
           {lessonsWithNotes.length === 0 ? (
-            <div className="mt-4 border border-[rgba(196,206,255,0.14)] bg-[#0E1352] p-6 text-sm text-[#B8C0EB]">
+            <div className="surface-glass-panel mt-4 rounded-2xl p-6 text-sm text-[#B8C0EB]">
               <p>Belum ada catatan pribadi yang ditulis di halaman materi.</p>
               <Link
                 href="/belajar/php-nol-dan-dasar/cara-kerja-web-dan-php"
-                className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#FF9F3F] hover:text-white"
+                className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#FF9F3F] hover:text-[#FFCF8B]"
               >
                 <span>Mulai dari Bab 01</span>
                 <ArrowRight className="h-4 w-4" />
@@ -304,7 +317,7 @@ export default function ProgresPage() {
                 <Link
                   key={lesson.id}
                   href={`/belajar/${phase.slug}/${lesson.slug}`}
-                  className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-5 hover:border-[#FF9F3F]"
+                  className="surface-glass-panel rounded-2xl p-5 transition-all hover:border-[#FF9F3F]/60"
                 >
                   <p className="font-mono-code text-xs text-[#FF9F3F]">
                     Fase {phase.number} · {lesson.title}

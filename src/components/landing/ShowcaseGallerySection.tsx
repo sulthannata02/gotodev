@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { LARAVEL_BRIDGE_CATALOG } from "@/data/curriculum";
+import { PhpSyntaxCode } from "@/components/learn/PhpSyntaxCode";
+import { useScrollParallax } from "@/lib/motion/useScrollParallax";
 import { executePhp } from "@/lib/php-engine";
 import { simulateLaravelFlow } from "@/lib/php-engine/laravel-simulator";
 
@@ -55,6 +57,9 @@ if ($total >= 100000) {
 }`;
 
 export function ShowcaseGallerySection() {
+  const showcaseRef = useRef<HTMLElement>(null);
+  useScrollParallax(showcaseRef, { mode: "section" });
+
   const [activeSlide, setActiveSlide] = useState(0);
   const [phpDemoResult, setPhpDemoResult] = useState(() => executePhp(DEMO_PHP_CODE));
   const [bridgeIndex, setBridgeIndex] = useState(0);
@@ -75,9 +80,12 @@ export function ShowcaseGallerySection() {
   };
 
   return (
-    <section className="bg-[#050A32] py-20 lg:py-24">
+    <section
+      ref={showcaseRef}
+      className="relative z-20 overflow-x-clip bg-[#050A32] py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Header matching frame 00:03-00:05 */}
+        {/* Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl">
             Studio Praktik
@@ -86,9 +94,9 @@ export function ShowcaseGallerySection() {
           </h2>
 
           <div className="flex items-center gap-4 pt-2 md:w-80 lg:w-96">
-            <div className="h-px flex-1 bg-[rgba(196,206,255,0.2)]" />
+            <div className="parallax-rule h-px flex-1 bg-[rgba(196,206,255,0.22)]" />
             <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B8C0EB]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#EC482C]" />
+              <span className="h-2 w-2 rounded-full bg-[#EC482C]" />
               Laboratorium Interaktif
             </span>
           </div>
@@ -99,23 +107,23 @@ export function ShowcaseGallerySection() {
           yang terintegrasi di dalam setiap bab GotoDev.
         </p>
 
-        {/* Asymmetric Overlapping Composition */}
-        <div className="relative mt-14 lg:min-h-[450px]">
-          {/* Base Right Indigo Panel */}
-          <div className="min-w-0 bg-[#181E72] p-6 shadow-[0_24px_64px_rgba(2,5,28,0.62)] sm:p-10 lg:ml-[18%] lg:min-h-[440px] lg:pl-[38%] lg:pr-12 lg:py-12">
+        {/* Asymmetric Overlapping Composition with Dual-Plane Parallax */}
+        <div className="relative mt-14 lg:min-h-[470px]">
+          {/* Base Right Indigo Luminous Panel */}
+          <div className="surface-card-luminous parallax-showcase-base min-w-0 rounded-2xl border border-white/12 p-7 sm:p-10 lg:ml-[18%] lg:min-h-[460px] lg:pl-[38%] lg:pr-12 lg:py-12">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-display text-2xl font-bold text-white">{slide.title}</h3>
-              <span className="shrink-0 text-xs font-semibold tabular-nums text-[#FF9F3F]">
+              <span className="shrink-0 rounded-full bg-[#FF9F3F]/15 px-3 py-1 text-xs font-semibold tabular-nums text-[#FFCF8B] ring-1 ring-[#FF9F3F]/30">
                 0{activeSlide + 1} / 0{SLIDES.length}
               </span>
             </div>
 
-            <div className="my-5 h-px w-full bg-[rgba(196,206,255,0.16)]" />
+            <div className="my-5 h-px w-full bg-white/12" />
 
             <div className="space-y-4 text-sm">
               <div>
                 <p className="font-semibold text-[#FF9F3F]">Deskripsi</p>
-                <p className="mt-1 leading-relaxed text-[#D6DCFA]">{slide.description}</p>
+                <p className="mt-1 leading-relaxed text-[#DCE2FF]">{slide.description}</p>
               </div>
 
               <div>
@@ -132,7 +140,7 @@ export function ShowcaseGallerySection() {
             <div className="mt-8">
               <Link
                 href={slide.ctaHref}
-                className="inline-flex items-center gap-2 bg-[#EC482C] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#F7593D]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EC482C] px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(236,72,44,0.42)] transition-all hover:-translate-y-0.5 hover:bg-[#F7593D]"
               >
                 <span>{slide.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -140,16 +148,16 @@ export function ShowcaseGallerySection() {
             </div>
           </div>
 
-          {/* Left Overlapping Interactive Preview Window */}
-          <div className="relative mt-6 flex min-w-0 max-w-full flex-col justify-between overflow-hidden border border-[rgba(196,206,255,0.2)] bg-[#080E42] shadow-[0_28px_68px_rgba(2,4,24,0.82)] lg:absolute lg:left-0 lg:top-8 lg:bottom-8 lg:mt-0 lg:w-[50%]">
-            {/* Top Coral Square Arrow Control + Slide Header */}
-            <div className="flex items-center justify-between border-b border-[rgba(196,206,255,0.14)] pr-4">
-              <div className="flex items-center">
+          {/* Left Overlapping Interactive IDE Preview Window */}
+          <div className="parallax-showcase-float relative mt-6 flex min-w-0 max-w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#060B3B]/95 shadow-[0_32px_80px_rgba(2,4,24,0.86)] backdrop-blur-xl lg:absolute lg:left-0 lg:top-6 lg:bottom-6 lg:mt-0 lg:w-[50%]">
+            {/* Modern IDE Chrome + Coral Directional Controls */}
+            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-3 py-2.5 pr-4">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => cycleSlide(-1)}
                   aria-label="Pratinjau sebelumnya"
-                  className="bg-[#EC482C] p-3.5 text-white transition-colors hover:bg-[#F7593D]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EC482C] text-white transition-colors hover:bg-[#F7593D]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -157,14 +165,20 @@ export function ShowcaseGallerySection() {
                   type="button"
                   onClick={() => cycleSlide(1)}
                   aria-label="Pratinjau berikutnya"
-                  className="border-r border-[rgba(196,206,255,0.14)] bg-[#141A64] p-3.5 text-white transition-colors hover:bg-[#EC482C]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#141A64] text-white transition-colors hover:border-[#EC482C] hover:bg-[#EC482C]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
-                <span className="ml-4 text-xs font-semibold text-[#D6DCFA]">{slide.badge}</span>
+                <span className="ml-2 rounded-full bg-white/[0.08] px-3 py-1 text-xs font-semibold text-[#DCE2FF]">
+                  {slide.badge}
+                </span>
               </div>
 
-              <span className="font-mono-code text-xs text-[#8A94CC]">interaktif</span>
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#EC482C]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FF9F3F]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8]" />
+              </div>
             </div>
 
             {/* Interactive Body inside Preview Window */}
@@ -176,29 +190,29 @@ export function ShowcaseGallerySection() {
                     <button
                       type="button"
                       onClick={() => setPhpDemoResult(executePhp(DEMO_PHP_CODE))}
-                      className="inline-flex items-center gap-1.5 bg-[#EC482C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#F7593D]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#EC482C] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#F7593D]"
                     >
                       <Play className="h-3 w-3" />
                       <span>Jalankan</span>
                     </button>
                   </div>
-                  <pre className="overflow-x-auto bg-[#040826] p-3.5 font-mono-code text-xs leading-relaxed text-[#E2E7FF]">
-                    {DEMO_PHP_CODE}
-                  </pre>
+                  <div className="rounded-xl border border-white/10 bg-[#040826] p-3.5">
+                    <PhpSyntaxCode code={DEMO_PHP_CODE} className="text-xs" />
+                  </div>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="border border-[rgba(196,206,255,0.14)] bg-[#0E1352] p-3">
+                    <div className="rounded-xl border border-white/10 bg-[#0E1352] p-3">
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-[#FF9F3F]">
                         Output Layar
                       </p>
-                      <p className="mt-1 font-mono-code text-xs text-white">
+                      <p className="mt-1 font-mono-code text-xs text-[#6EE7B7]">
                         {phpDemoResult.output}
                       </p>
                     </div>
-                    <div className="border border-[rgba(196,206,255,0.14)] bg-[#0E1352] p-3">
+                    <div className="rounded-xl border border-white/10 bg-[#0E1352] p-3">
                       <p className="text-[11px] font-semibold uppercase tracking-wide text-[#FF9F3F]">
                         Memori Akhir
                       </p>
-                      <p className="mt-1 font-mono-code text-xs text-[#B8C0EB] tabular-nums">
+                      <p className="mt-1 font-mono-code text-xs text-[#7DD3FC] tabular-nums">
                         $total={phpDemoResult.finalVariables["$total"]} · $bayar=
                         {phpDemoResult.finalVariables["$bayar"]}
                       </p>
@@ -215,10 +229,10 @@ export function ShowcaseGallerySection() {
                         key={item.topic}
                         type="button"
                         onClick={() => setBridgeIndex(idx)}
-                        className={`px-2.5 py-1 text-xs font-medium transition-colors ${
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                           bridgeIndex === idx
                             ? "bg-[#EC482C] text-white"
-                            : "bg-[#141A64] text-[#B8C0EB] hover:text-white"
+                            : "bg-white/[0.06] text-[#B8C0EB] hover:bg-white/[0.12] hover:text-white"
                         }`}
                       >
                         {item.topic.split(" ")[0]} {item.topic.split(" ")[1]}
@@ -227,17 +241,13 @@ export function ShowcaseGallerySection() {
                   </div>
 
                   <div className="space-y-2.5">
-                    <div className="border border-[rgba(196,206,255,0.14)] bg-[#040826] p-3">
+                    <div className="rounded-xl border border-white/10 bg-[#040826] p-3">
                       <p className="text-[11px] font-semibold text-[#8A94CC]">PHP Native</p>
-                      <pre className="mt-1 overflow-x-auto font-mono-code text-xs text-[#D6DCFA]">
-                        {currentBridge.phpNativeCode}
-                      </pre>
+                      <PhpSyntaxCode code={currentBridge.phpNativeCode} className="mt-1.5 text-xs" />
                     </div>
-                    <div className="border border-[#FF9F3F]/35 bg-[#121863] p-3">
+                    <div className="rounded-xl border border-[#FF9F3F]/35 bg-[#121863] p-3">
                       <p className="text-[11px] font-semibold text-[#FF9F3F]">Padanan Laravel</p>
-                      <pre className="mt-1 overflow-x-auto font-mono-code text-xs text-white">
-                        {currentBridge.laravelCode}
-                      </pre>
+                      <PhpSyntaxCode code={currentBridge.laravelCode} className="mt-1.5 text-xs" />
                     </div>
                   </div>
                 </div>
@@ -245,7 +255,7 @@ export function ShowcaseGallerySection() {
 
               {activeSlide === 2 && (
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono-code text-xs text-[#FF9F3F]">
                       {laravelSimStep.matchedRoute}
                     </span>
@@ -261,7 +271,7 @@ export function ShowcaseGallerySection() {
                           })
                         )
                       }
-                      className="bg-[#EC482C] px-3 py-1 text-xs font-semibold text-white hover:bg-[#F7593D]"
+                      className="rounded-full bg-[#EC482C] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#F7593D]"
                     >
                       Simulasi POST /tasks
                     </button>
@@ -271,7 +281,7 @@ export function ShowcaseGallerySection() {
                     {laravelSimStep.lifecycleSteps.map((st) => (
                       <div
                         key={st.stage}
-                        className="flex items-start gap-2.5 border border-[rgba(196,206,255,0.12)] bg-[#040826] p-2.5"
+                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#040826] p-3"
                       >
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF9F3F]" />
                         <div>
@@ -285,8 +295,8 @@ export function ShowcaseGallerySection() {
               )}
             </div>
 
-            {/* Bottom-Left Pagination Dots matching frame 00:04-00:05 */}
-            <div className="flex items-center justify-between border-t border-[rgba(196,206,255,0.12)] px-5 py-3">
+            {/* Pagination Dots Footer */}
+            <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-5 py-3">
               <div className="flex items-center gap-2">
                 {SLIDES.map((s, idx) => (
                   <button
@@ -296,7 +306,7 @@ export function ShowcaseGallerySection() {
                     onClick={() => setActiveSlide(idx)}
                     className={`h-2 rounded-full transition-all ${
                       activeSlide === idx
-                        ? "w-6 bg-white"
+                        ? "w-6 bg-[#EC482C]"
                         : "w-2 bg-[rgba(196,206,255,0.35)] hover:bg-white/70"
                     }`}
                   />

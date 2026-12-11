@@ -4,13 +4,22 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { CURRICULUM_PHASES, LARAVEL_BRIDGE_CATALOG } from "@/data/curriculum";
 import { useProgress } from "@/lib/progress/useProgress";
+import { PhpSyntaxCode } from "@/components/learn/PhpSyntaxCode";
 
 export default function KurikulumPage() {
   const { progress, hydrated } = useProgress();
 
   return (
-    <div className="bg-[#050A32] py-14 lg:py-20">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <div className="relative overflow-hidden bg-[#050A32] py-14 lg:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(236,72,44,0.35) 0%, rgba(45,60,180,0.45) 45%, transparent 72%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header matching referensi ui.mp4 section rhythm */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div>
@@ -45,12 +54,12 @@ export default function KurikulumPage() {
             return (
               <section
                 key={phase.id}
-                className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-6 sm:p-8"
+                className="surface-glass-panel rounded-2xl p-6 sm:p-8"
               >
                 <div className="flex flex-col justify-between gap-4 border-b border-[rgba(196,206,255,0.14)] pb-6 lg:flex-row lg:items-end">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tabular-nums">
-                      <span className="bg-[#EC482C] px-2.5 py-1 text-white">
+                      <span className="rounded-full bg-[#EC482C] px-3 py-1 text-white shadow-[0_6px_14px_rgba(236,72,44,0.28)]">
                         Fase {phase.number}
                       </span>
                       <span className="text-[#FF9F3F]">
@@ -66,7 +75,7 @@ export default function KurikulumPage() {
                     </p>
                   </div>
 
-                  <div className="shrink-0 border border-[rgba(196,206,255,0.16)] bg-[#050A32] p-3.5 text-xs lg:max-w-xs">
+                  <div className="shrink-0 rounded-xl border border-[rgba(196,206,255,0.16)] bg-[#060B36]/90 p-4 text-xs lg:max-w-xs">
                     <p className="font-semibold text-[#FF9F3F]">Output Penguasaan</p>
                     <p className="mt-1 leading-relaxed text-[#D6DCFA]">{phase.outcome}</p>
                   </div>
@@ -83,10 +92,10 @@ export default function KurikulumPage() {
                       <Link
                         key={lesson.id}
                         href={`/belajar/${phase.slug}/${lesson.slug}`}
-                        className={`group flex flex-col justify-between border p-5 transition-colors ${
+                        className={`group flex flex-col justify-between rounded-xl border p-5 transition-all duration-200 ${
                           isDone
-                            ? "border-[#FF9F3F]/45 bg-[#181E72]"
-                            : "border-[rgba(196,206,255,0.14)] bg-[#141A64]/75 hover:border-[#EC482C] hover:bg-[#1B227A]"
+                            ? "surface-card-luminous border-[#FF9F3F]/45"
+                            : "border-[rgba(196,206,255,0.14)] bg-[#141A64]/65 hover:-translate-y-0.5 hover:border-[#EC482C]/70 hover:bg-[#1B227A] hover:shadow-[0_12px_28px_rgba(4,7,38,0.45)]"
                         }`}
                       >
                         <div>
@@ -147,7 +156,7 @@ export default function KurikulumPage() {
             </div>
             <Link
               href="/playground"
-              className="inline-flex items-center gap-2 bg-[#EC482C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F7593D]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EC482C] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(236,72,44,0.3)] transition-all hover:-translate-y-0.5 hover:bg-[#F7593D]"
             >
               <span>Uji di Laboratorium</span>
               <ArrowRight className="h-4 w-4" />
@@ -158,23 +167,29 @@ export default function KurikulumPage() {
             {LARAVEL_BRIDGE_CATALOG.map((item) => (
               <div
                 key={item.topic}
-                className="border border-[rgba(196,206,255,0.16)] bg-[#0E1352] p-6"
+                className="surface-glass-panel rounded-2xl p-6"
               >
                 <h3 className="font-display text-xl font-bold text-white">{item.topic}</h3>
                 <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-                  <div className="border border-[rgba(196,206,255,0.14)] bg-[#040826] p-4">
+                  <div className="rounded-xl border border-[rgba(196,206,255,0.14)] bg-[#060B36] p-4">
                     <p className="text-xs font-bold text-[#8A94CC]">PHP Native</p>
                     <p className="mt-1 text-xs text-[#B8C0EB]">{item.phpNativeNote}</p>
-                    <pre className="mt-3 overflow-x-auto font-mono-code text-xs leading-relaxed text-[#D6DCFA]">
-                      {item.phpNativeCode}
-                    </pre>
+                    <div className="mt-3 rounded-lg border border-[rgba(196,206,255,0.1)] bg-[#040826] p-3.5">
+                      <PhpSyntaxCode
+                        code={item.phpNativeCode}
+                        className="overflow-x-auto text-xs leading-relaxed"
+                      />
+                    </div>
                   </div>
-                  <div className="border border-[#FF9F3F]/35 bg-[#181E72] p-4">
+                  <div className="surface-card-luminous rounded-xl border border-[#FF9F3F]/35 p-4">
                     <p className="text-xs font-bold text-[#FF9F3F]">Padanan Laravel</p>
                     <p className="mt-1 text-xs text-[#E4E9FF]">{item.laravelNote}</p>
-                    <pre className="mt-3 overflow-x-auto font-mono-code text-xs leading-relaxed text-white">
-                      {item.laravelCode}
-                    </pre>
+                    <div className="mt-3 rounded-lg border border-[rgba(255,159,63,0.18)] bg-[#040826]/90 p-3.5">
+                      <PhpSyntaxCode
+                        code={item.laravelCode}
+                        className="overflow-x-auto text-xs leading-relaxed"
+                      />
+                    </div>
                   </div>
                 </div>
                 <p className="mt-3 text-sm text-[#D6DCFA]">

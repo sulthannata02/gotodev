@@ -115,8 +115,16 @@ export default function PlaygroundPage() {
   };
 
   return (
-    <div className="bg-[#050A32] py-12 lg:py-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <div className="relative overflow-hidden bg-[#050A32] py-12 lg:py-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 left-1/3 h-[340px] w-[620px] rounded-full opacity-20 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,159,63,0.28) 0%, rgba(45,60,180,0.4) 50%, transparent 72%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h1 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
@@ -130,16 +138,16 @@ export default function PlaygroundPage() {
         </div>
 
         {/* Preset Selector Strip */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-2.5">
           {PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
               onClick={() => handleSelectPreset(p)}
-              className={`px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                 selectedId === p.id
-                  ? "bg-[#EC482C] text-white"
-                  : "border border-[rgba(196,206,255,0.2)] bg-[#0E1352] text-[#B8C0EB] hover:border-white/40 hover:text-white"
+                  ? "bg-[#EC482C] text-white shadow-[0_8px_20px_rgba(236,72,44,0.32)]"
+                  : "border border-[rgba(196,206,255,0.2)] bg-[#0E1352]/80 text-[#B8C0EB] hover:border-white/40 hover:bg-[#181E72] hover:text-white"
               }`}
             >
               {p.label}

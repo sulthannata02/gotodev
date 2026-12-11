@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, Cpu, HardDrive, ShieldCheck } from "lucide-react";
 import { getAllLessonsFlat } from "@/data/curriculum";
+import { useScrollParallax } from "@/lib/motion/useScrollParallax";
 import { useProgress } from "@/lib/progress/useProgress";
 
 const PILLARS = [
@@ -29,13 +31,19 @@ const PILLARS = [
 ];
 
 export function MasteryGuaranteeSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useScrollParallax(sectionRef, { mode: "section" });
+
   const { progress, hydrated } = useProgress();
   const totalLessons = getAllLessonsFlat().length;
   const completedCount = Object.values(progress.lessons).filter((l) => l.completed).length;
   const percent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   return (
-    <section className="border-t border-[rgba(196,206,255,0.12)] bg-[#070D3E] py-20">
+    <section
+      ref={sectionRef}
+      className="relative z-20 border-t border-white/10 bg-[#070D3E] py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -50,7 +58,7 @@ export function MasteryGuaranteeSection() {
 
           <Link
             href="/progres"
-            className="inline-flex shrink-0 items-center gap-2 border border-[rgba(196,206,255,0.28)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#FF9F3F] hover:text-[#FF9F3F]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:border-[#FF9F3F] hover:bg-[#FF9F3F]/10 hover:text-[#FFCF8B]"
           >
             <span className="tabular-nums">
               {hydrated ? `Peta Progres (${percent}%)` : "Peta Progres"}
@@ -59,16 +67,18 @@ export function MasteryGuaranteeSection() {
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="parallax-guarantee-grid mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="border border-[rgba(196,206,255,0.14)] bg-[#131861] p-6"
+                className="surface-glass-panel rounded-2xl border border-white/12 p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-white/25"
               >
-                <Icon className="h-6 w-6 text-[#FF9F3F]" strokeWidth={1.75} />
-                <h3 className="mt-4 font-display text-lg font-bold text-white">{item.title}</h3>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF9F3F]/12 ring-1 ring-[#FF9F3F]/30">
+                  <Icon className="h-5 w-5 text-[#FF9F3F]" strokeWidth={1.75} />
+                </span>
+                <h3 className="mt-5 font-display text-lg font-bold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#B8C0EB]">{item.desc}</p>
               </div>
             );
